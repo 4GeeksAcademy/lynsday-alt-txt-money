@@ -1,0 +1,1004 @@
+# Implementation Plan � AI Usage Guide
+
+This document serves as a **living implementation record** for the project.  
+It defines all planned and completed features, milestones, and technical steps required to reach and evolve the MVP.
+
+---
+
+## ?? AI Interaction Rules
+
+1. **Always read this file before beginning any new feature or code change.**  
+   Use it to understand what features exist, their current status, and dependencies.
+
+2. **When adding a new feature:**
+   - Duplicate the �Feature Implementation Plan Model� shown below.  
+   - Replace all placeholder fields (`[Feature Name]`, etc.) with real details.  
+   - Insert the new feature under the appropriate section (MVP, Post-MVP, or Other).  
+   - Maintain consistent formatting.
+
+3. **When updating progress:**
+   - Update the **Status** field.  
+   - Check off relevant items in **Implementation Steps** and **Acceptance Criteria**.  
+   - Update the **Last Updated** date.  
+   - If implementation details evolve, expand the �Technical Breakdown� or �Testing Notes.�
+
+4. **When completing a major milestone (e.g., MVP deployment):**
+   - Add a short summary entry at the bottom under �Development Notes� describing what changed or was achieved.
+
+5. **Do not delete or overwrite past feature sections.**
+   - Instead, mark them as �Complete� and update the timestamp.
+   - This document should reflect a chronological record of development history.
+
+---
+
+## ?? Feature Implementation Plan Model
+
+Use this exact structure when creating or updating feature entries.
+
+### Example Template
+
+## Feature: [Feature Name]
+
+**Purpose:**  
+_Describe the intent and reason for this feature._
+
+**User Story / Use Case:**  
+_As a [user type], I want to [perform an action] so that I can [achieve benefit]._
+
+**Dependencies / Prerequisites:**  
+_List related systems, APIs, libraries, or other features required before this one can function._
+
+**Technical Breakdown:**  
+- _Frontend components/pages to build_  
+- _Backend endpoints or database tables needed_  
+- _Key logic or architectural notes_  
+
+**Implementation Steps:**  
+- [ ] Step 1: _Define or set up structure_  
+- [ ] Step 2: _Build primary functionality_  
+- [ ] Step 3: _Integrate with data sources or APIs_  
+- [ ] Step 4: _Add validations/tests_  
+- [ ] Step 5: _UI/UX refinements_
+
+**Acceptance Criteria:**  
+- [ ] _Feature works as intended_  
+- [ ] _No errors in console/build_  
+- [ ] _Responsive layout verified_  
+- [ ] _Feature integrated with related systems_
+
+**Testing & Validation Notes:**  
+_Specify how to test functionality and what tools to use._
+
+**Post-Implementation Actions:**  
+_Follow-ups such as documentation, styling, or refactoring._
+
+**Status:** Not Started / In Progress / Blocked / Complete  
+**Last Updated:** YYYY-MM-DD
+
+---
+
+# ?? Implementation Sections
+
+Below are the main phases of implementation.  
+Each section contains **reserved space** where the AI (or a developer) should insert detailed feature entries using the model above.
+
+---
+
+## 🎯 MVP Features
+> _Core functionalities required to achieve a Minimum Viable Product._
+
+<!--
+    Insert feature implementation plans for all MVP-level features here.
+    Each feature entry should follow the Feature Implementation Plan Model.
+-->
+
+### Feature 1: Visual Bill Tracker
+
+**Purpose:**  
+Enable users to add, view, edit, and delete bills with clear visual status indicators that communicate payment urgency at a glance.
+
+**User Story / Use Case:**  
+As a user managing multiple bills, I want to see all my bills in one place with color-coded status indicators, so that I can quickly understand which bills need attention and which are already paid.
+
+**Dependencies / Prerequisites:**  
+- Next.js project initialized with TypeScript and Tailwind CSS
+- Bill data model defined (TypeScript interface)
+- localStorage utility functions created
+- shadcn/ui components installed (Card, Button, Badge)
+
+**Technical Breakdown:**  
+- **Frontend Components:**
+  - `BillCard.tsx` - Individual bill display with status badge, amount, due date, category icon
+  - `BillList.tsx` - Grid/list container for all bills with responsive layout
+  - `BillForm.tsx` - Reusable form for adding/editing bills
+  - `StatusBadge.tsx` - Color-coded status indicator component
+  - `CategoryIcon.tsx` - Visual icons for different bill categories
+- **Data Layer:**
+  - Bill interface: `{ id, name, amount, dueDate, category, isPaid, reminderEnabled, createdAt, paidAt }`
+  - localStorage key: `billtrack_bills` storing array of bills
+  - CRUD functions: `addBill()`, `getBills()`, `updateBill()`, `deleteBill()`
+- **Status Calculation Logic:**
+  - Paid: `isPaid === true` (green)
+  - Overdue: `dueDate < today && !isPaid` (red)
+  - Due Soon: `dueDate <= today + 3 days && !isPaid` (yellow)
+  - Upcoming: `dueDate > today + 3 days && !isPaid` (gray)
+
+**Implementation Steps:**  
+- [ ] Step 1: Define Bill TypeScript interface and Zod validation schema
+- [ ] Step 2: Create localStorage utility layer (`lib/billStorage.ts`)
+- [ ] Step 3: Build BillCard component with status badge and action buttons
+- [ ] Step 4: Implement BillList container with grid/list view toggle
+- [ ] Step 5: Create BillForm with React Hook Form + Zod validation
+- [ ] Step 6: Add bill status calculation hook (`useBillStatus.ts`)
+- [ ] Step 7: Implement CRUD operations in custom hook (`useBills.ts`)
+- [ ] Step 8: Connect form submission to localStorage persistence
+- [ ] Step 9: Add edit/delete functionality with confirmation dialogs
+- [ ] Step 10: Style components with Tailwind for mobile responsiveness
+
+**Acceptance Criteria:**  
+- [ ] User can add a new bill with name, amount, due date, and category
+- [ ] Bills display in responsive grid (1 column mobile, 2-3 desktop)
+- [ ] Status badges show correct color based on due date and paid state
+- [ ] User can mark bill as paid with single click
+- [ ] User can edit existing bill details
+- [ ] User can delete bill with confirmation dialog
+- [ ] Data persists across page refreshes (localStorage)
+- [ ] Form validates all inputs with helpful error messages
+- [ ] No console errors during CRUD operations
+- [ ] Loading states shown during data operations
+
+**Testing & Validation Notes:**  
+- Test with 0 bills, 1 bill, 10+ bills to verify layout responsiveness
+- Test date edge cases: bills due today, yesterday, next month, last year
+- Test localStorage quota handling (graceful error if full)
+- Verify status calculations update correctly at midnight
+- Test form validation: negative amounts, invalid dates, empty fields
+- Cross-browser testing: Chrome, Firefox, Safari (mobile and desktop)
+
+**Post-Implementation Actions:**  
+- Add keyboard shortcuts (Enter to save, Escape to cancel)
+- Implement filter/sort controls (by status, date, category)
+- Add bulk actions (mark multiple as paid, delete multiple)
+- Create empty state illustration when no bills exist
+
+**Status:** Not Started  
+**Last Updated:** 2025-11-20
+
+---
+
+### Feature 2: Budget Summary Dashboard
+
+**Purpose:**  
+Provide users with at-a-glance financial awareness by displaying total monthly bills, paid amounts, remaining balance, and category-based spending breakdown.
+
+**User Story / Use Case:**  
+As a user trying to understand my financial obligations, I want to see a summary of my total monthly spending, how much I've paid vs what's left, and where my money is going by category, so that I can make informed budgeting decisions.
+
+**Dependencies / Prerequisites:**  
+- Feature 1: Visual Bill Tracker (bill data must exist)
+- date-fns library installed for date calculations
+- Chart library for category breakdown (optional: recharts or Chart.js)
+- Bill data with category information
+
+**Technical Breakdown:**  
+- **Frontend Components:**
+  - `BudgetSummary.tsx` - Main widget showing totals and progress
+  - `CategoryBreakdown.tsx` - Pie/bar chart of spending by category
+  - `UpcomingBills.tsx` - List of next 5 bills due
+  - `SpendingProgress.tsx` - Visual progress bar (paid vs total)
+- **Calculation Logic:**
+  - Filter bills by current month
+  - Sum all bill amounts for total monthly spending
+  - Sum paid bills for amount already paid
+  - Calculate remaining balance (total - paid)
+  - Group bills by category and sum amounts
+  - Calculate percentage for each category
+- **Dashboard Layout:**
+  - Top row: Total spending, Paid amount, Remaining balance (3 cards)
+  - Middle row: Spending progress bar
+  - Bottom row: Category breakdown chart and upcoming bills list
+
+**Implementation Steps:**  
+- [ ] Step 1: Create budget calculation utility functions (`lib/billCalculations.ts`)
+- [ ] Step 2: Build BudgetSummary component with total/paid/remaining display
+- [ ] Step 3: Implement SpendingProgress bar component
+- [ ] Step 4: Add date filtering logic for current month
+- [ ] Step 5: Create CategoryBreakdown component with chart visualization
+- [ ] Step 6: Build UpcomingBills list showing next 5 due
+- [ ] Step 7: Add real-time updates when bills are marked as paid
+- [ ] Step 8: Style dashboard with responsive grid layout
+- [ ] Step 9: Add month selector for viewing past/future months
+- [ ] Step 10: Implement dashboard as main landing page after phone input
+
+**Acceptance Criteria:**  
+- [ ] Dashboard displays correct total monthly spending
+- [ ] Paid and remaining amounts update in real-time when bills marked paid
+- [ ] Category breakdown shows all categories with spending amounts
+- [ ] Progress bar visually represents paid percentage
+- [ ] Upcoming bills list shows next 5 bills sorted by due date
+- [ ] Dashboard is responsive on mobile, tablet, and desktop
+- [ ] Shows helpful message when no bills exist ("Add your first bill to get started")
+- [ ] Calculations handle edge cases (no bills, all paid, all unpaid)
+- [ ] Month selector allows viewing historical data
+- [ ] Dashboard loads instantly (no loading spinner for local data)
+
+**Testing & Validation Notes:**  
+- Test with various bill combinations (all paid, none paid, mixed)
+- Verify calculations with manual math checks
+- Test month transitions (bills due on last/first day of month)
+- Test with single category vs many categories
+- Verify chart renders correctly with 1 category and 10+ categories
+- Test responsive layout breakpoints
+
+**Post-Implementation Actions:**  
+- Add spending trends chart (compare current month to previous months)
+- Add yearly summary view
+- Export summary as PDF or image
+- Add budget goals and warnings when exceeding
+
+**Status:** Not Started  
+**Last Updated:** 2025-11-20
+
+---
+
+### Feature 3: Phone Number Collection & Storage
+
+**Purpose:**  
+Collect and validate user's phone number for future SMS reminder functionality, creating foundation for notification system.
+
+**User Story / Use Case:**  
+As a user who wants bill reminders, I want to provide my phone number in a validated, formatted way, so that I can receive SMS notifications when bills are due (in future versions).
+
+**Dependencies / Prerequisites:**  
+- Landing page created (`app/page.tsx`)
+- Form validation library (React Hook Form + Zod)
+- Phone number validation library (libphonenumber-js) or regex pattern
+- localStorage utility for user data persistence
+
+**Technical Breakdown:**  
+- **Frontend Components:**
+  - `PhoneInput.tsx` - Formatted phone input with country code support
+  - Landing page form with phone input and CTA
+  - Settings page for editing phone number
+- **Validation Logic:**
+  - Accept formats: (555) 123-4567, 555-123-4567, 5551234567, +15551234567
+  - Auto-format as user types
+  - Validate length (10-14 digits)
+  - Validate country code (US +1 for MVP)
+- **Data Storage:**
+  - localStorage key: `billtrack_user`
+  - User object: `{ phone: string, notificationsEnabled: boolean, createdAt: string }`
+- **User Flow:**
+  - User lands on welcome page
+  - Enters phone number
+  - Clicks "Start Tracking Bills"
+  - Redirected to dashboard with phone stored
+
+**Implementation Steps:**  
+- [ ] Step 1: Install libphonenumber-js for phone validation
+- [ ] Step 2: Create Zod schema for phone number validation
+- [ ] Step 3: Build PhoneInput component with auto-formatting
+- [ ] Step 4: Design landing page with product intro and phone form
+- [ ] Step 5: Implement form submission with validation
+- [ ] Step 6: Store validated phone in localStorage
+- [ ] Step 7: Add phone edit functionality in settings page
+- [ ] Step 8: Show confirmation message after phone saved
+- [ ] Step 9: Add "Skip for now" option (make phone optional)
+- [ ] Step 10: Display current phone in settings with mask (555-***-1234)
+
+**Acceptance Criteria:**  
+- [ ] Landing page clearly explains product value proposition
+- [ ] Phone input accepts multiple formats and auto-formats
+- [ ] Invalid phone numbers show helpful error messages
+- [ ] Phone number persists in localStorage after submission
+- [ ] User redirected to dashboard after successful phone entry
+- [ ] Settings page allows editing phone number
+- [ ] Phone validation prevents obviously invalid numbers
+- [ ] User can skip phone entry and still use app
+- [ ] Form is keyboard accessible (Tab, Enter to submit)
+- [ ] Mobile keyboard shows numeric keypad for phone input
+
+**Testing & Validation Notes:**  
+- Test various phone formats: with/without parentheses, dashes, spaces
+- Test international numbers (should warn "US numbers only for MVP")
+- Test invalid inputs: letters, special characters, too short/long
+- Verify localStorage persistence across browser sessions
+- Test phone editing in settings (should update stored value)
+- Test "Skip for now" flow (should still allow full app access)
+
+**Post-Implementation Actions:**  
+- Add phone verification via SMS code (Post-MVP)
+- Support international phone numbers (Phase 3)
+- Add privacy policy link explaining how phone is used
+- Implement phone number encryption in localStorage (Phase 3)
+
+**Status:** Not Started  
+**Last Updated:** 2025-11-20
+
+---
+
+### Feature 4: Bill Status System & Auto-Calculation
+
+**Purpose:**  
+Automatically calculate and update bill status based on current date, due date, and payment state, providing real-time payment urgency awareness.
+
+**User Story / Use Case:**  
+As a user, I want bills to automatically show if they're paid, due soon, overdue, or upcoming without manual updates, so that I always have accurate information about which bills need my attention.
+
+**Dependencies / Prerequisites:**  
+- date-fns library installed
+- Bill data structure with dueDate and isPaid fields
+- Visual Bill Tracker components (StatusBadge)
+
+**Technical Breakdown:**  
+- **Status Calculation Logic:**
+  ```typescript
+  function getBillStatus(bill: Bill, today: Date): BillStatus {
+    if (bill.isPaid) return 'paid';
+    if (isBefore(bill.dueDate, today)) return 'overdue';
+    if (differenceInDays(bill.dueDate, today) <= 3) return 'due-soon';
+    return 'upcoming';
+  }
+  ```
+- **Status Definitions:**
+  - **Paid** (green): `isPaid === true` regardless of date
+  - **Overdue** (red): Past due date and not paid
+  - **Due Soon** (yellow): Due within 3 days and not paid
+  - **Upcoming** (gray): Due in more than 3 days and not paid
+- **Color Scheme:**
+  - Paid: `bg-green-100 text-green-800 border-green-300`
+  - Overdue: `bg-red-100 text-red-800 border-red-300`
+  - Due Soon: `bg-yellow-100 text-yellow-800 border-yellow-300`
+  - Upcoming: `bg-gray-100 text-gray-800 border-gray-300`
+- **Real-Time Updates:**
+  - Status recalculates on every render (derived state, not stored)
+  - useEffect hook checks for date changes at midnight
+  - Manual refresh updates all statuses
+
+**Implementation Steps:**  
+- [ ] Step 1: Install and configure date-fns library
+- [ ] Step 2: Create status calculation utility (`lib/billCalculations.ts`)
+- [ ] Step 3: Build useBillStatus custom hook for reactive status
+- [ ] Step 4: Define status color mapping constants
+- [ ] Step 5: Update StatusBadge component to use calculated status
+- [ ] Step 6: Add unit tests for status calculation edge cases
+- [ ] Step 7: Implement midnight refresh logic (optional)
+- [ ] Step 8: Add status filter in BillList (show only overdue, etc.)
+- [ ] Step 9: Display status change animations when updating
+- [ ] Step 10: Add status legend/key in dashboard
+
+**Acceptance Criteria:**  
+- [ ] Bills show correct status based on today's date and payment state
+- [ ] Status automatically updates when bill is marked as paid
+- [ ] Overdue bills appear in red with "Overdue" badge
+- [ ] Bills due within 3 days show yellow "Due Soon" badge
+- [ ] Paid bills show green "Paid" badge regardless of due date
+- [ ] Status calculation handles edge cases (due today, due yesterday)
+- [ ] No performance issues with 100+ bills
+- [ ] Status colors meet WCAG contrast requirements
+- [ ] Status updates visible without page refresh
+- [ ] Filter by status works correctly (show only overdue bills)
+
+**Testing & Validation Notes:**  
+- Test bills with due dates: today, tomorrow, 3 days away, last week, next month
+- Test marking overdue bill as paid (should change from red to green)
+- Test unmarking paid bill (should recalculate status)
+- Test date edge cases: midnight transitions, DST changes, leap years
+- Test timezone handling (all dates in local timezone)
+- Performance test with 500+ bills (should render in <100ms)
+- Verify status sorting works correctly (overdue first, then due soon, etc.)
+
+**Post-Implementation Actions:**  
+- Add customizable "due soon" threshold (user can set 1-7 days)
+- Add status history (track when bill became overdue)
+- Send browser notification when status changes to "overdue"
+- Add "due today" special status (orange badge)
+
+**Status:** Not Started  
+**Last Updated:** 2025-11-20
+
+---
+
+### Feature 5: Category Organization System
+
+**Purpose:**  
+Enable users to organize bills by predefined categories (Utilities, Rent, Subscriptions, etc.) for better visual organization and spending analysis.
+
+**User Story / Use Case:**  
+As a user managing different types of bills, I want to assign each bill to a category with a recognizable icon, so that I can quickly identify bill types and understand my spending patterns by category.
+
+**Dependencies / Prerequisites:**  
+- Bill data structure with category field
+- Icon library (Lucide React or similar)
+- shadcn/ui Select component
+- Category constants defined
+
+**Technical Breakdown:**  
+- **Predefined Categories:**
+  - Utilities (electricity, water, gas) - Icon: Zap
+  - Rent/Mortgage - Icon: Home
+  - Subscriptions (Netflix, Spotify, etc.) - Icon: Repeat
+  - Insurance (health, auto, home) - Icon: Shield
+  - Phone/Internet - Icon: Wifi
+  - Transportation (car payment, gas) - Icon: Car
+  - Credit Cards - Icon: CreditCard
+  - Loans - Icon: DollarSign
+  - Other - Icon: MoreHorizontal
+- **Category Data Structure:**
+  ```typescript
+  interface Category {
+    id: string;
+    name: string;
+    icon: LucideIcon;
+    color: string; // Tailwind color class
+  }
+  ```
+- **Components:**
+  - `CategoryIcon.tsx` - Displays icon with category color
+  - `CategorySelect.tsx` - Dropdown for category selection
+  - `CategoryFilter.tsx` - Filter bills by category
+  - Category constants file (`lib/constants.ts`)
+
+**Implementation Steps:**  
+- [ ] Step 1: Define category constants with icons and colors
+- [ ] Step 2: Install Lucide React icon library
+- [ ] Step 3: Create CategoryIcon component
+- [ ] Step 4: Build CategorySelect dropdown with icons
+- [ ] Step 5: Add category field to Bill interface
+- [ ] Step 6: Update BillForm to include category selection
+- [ ] Step 7: Display category icon in BillCard component
+- [ ] Step 8: Implement category filtering in BillList
+- [ ] Step 9: Add category breakdown to Budget Summary
+- [ ] Step 10: Style category indicators consistently
+
+**Acceptance Criteria:**  
+- [ ] User can select category when adding/editing bill
+- [ ] Category dropdown shows all 9 predefined categories
+- [ ] Each category has distinct icon and color
+- [ ] Bill cards display category icon next to name
+- [ ] User can filter bill list by category
+- [ ] Budget summary shows spending breakdown by category
+- [ ] Category defaults to "Other" if not specified
+- [ ] Category selection is keyboard accessible
+- [ ] Icons are visually clear and recognizable
+- [ ] Category colors have sufficient contrast
+
+**Testing & Validation Notes:**  
+- Test all 9 categories display correctly with icons
+- Test filtering by each category
+- Verify category persists when editing bill
+- Test budget calculations grouped by category
+- Test with bills in single category vs many categories
+- Verify icon rendering on different screen sizes
+
+**Post-Implementation Actions:**  
+- Add custom category creation (user-defined categories)
+- Add category editing (rename, change icon/color)
+- Add category deletion (with bill reassignment)
+- Add category spending limits/budgets
+- Add sub-categories (e.g., Utilities → Electric, Water, Gas)
+
+**Status:** Not Started  
+**Last Updated:** 2025-11-20
+
+---
+
+## 🚀 Post-MVP Enhancements
+> _Additional features, polish, and quality-of-life improvements planned after MVP deployment._
+
+<!--
+    Insert Post-MVP feature implementation plans here.
+-->
+
+### Feature 6: Recurring Bills Automation
+
+**Purpose:**  
+Automatically generate new bill entries for recurring payments (weekly, monthly, yearly) to reduce manual data entry.
+
+**User Story / Use Case:**  
+As a user with regular monthly bills, I want to mark them as recurring so that new bill entries are automatically created each month, saving me time and ensuring I don't forget to track them.
+
+**Dependencies / Prerequisites:**  
+- MVP Feature 1: Visual Bill Tracker
+- date-fns for date calculations
+- Background task system or check-on-load logic
+
+**Technical Breakdown:**  
+- Add `recurringType` field to Bill: `'none' | 'weekly' | 'monthly' | 'yearly'`
+- Add `isRecurring` boolean flag
+- Create utility function to generate next bill from recurring template
+- Check for due recurring bills on app load
+- Auto-generate next bill when current one is marked paid
+
+**Implementation Steps:**  
+- [ ] Step 1: Extend Bill interface with recurring fields
+- [ ] Step 2: Add recurring toggle and frequency selector to BillForm
+- [ ] Step 3: Create recurring bill generation logic
+- [ ] Step 4: Implement check-on-load for due recurring bills
+- [ ] Step 5: Add "Generate next bill" button to paid recurring bills
+- [ ] Step 6: Create recurring bill badge/indicator
+- [ ] Step 7: Add recurring bill management page (view all, pause, delete)
+- [ ] Step 8: Handle edge cases (31st of month → February)
+
+**Status:** Not Started  
+**Last Updated:** 2025-11-20
+
+---
+
+### Feature 7: Real SMS Reminder System (Twilio Integration)
+
+**Purpose:**  
+Send actual SMS notifications to users when bills are due, replacing the simulated MVP notification system.
+
+**User Story / Use Case:**  
+As a user who enabled SMS reminders, I want to receive real text messages 3 days before my bills are due, so that I never miss a payment.
+
+**Dependencies / Prerequisites:**  
+- MVP Feature 3: Phone Number Collection
+- MVP Feature 4: Bill Status System
+- Twilio account and API credentials
+- Next.js API routes for backend logic
+- Vercel Cron Jobs or similar scheduler
+
+**Technical Breakdown:**  
+- Create Twilio account and obtain API credentials
+- Set up Next.js API route for sending SMS
+- Create cron job to check bills daily
+- Send SMS 3 days before due date (configurable)
+- Handle SMS delivery webhooks and errors
+- Add SMS history tracking
+
+**Implementation Steps:**  
+- [ ] Step 1: Create Twilio account and get API credentials
+- [ ] Step 2: Install Twilio Node.js SDK
+- [ ] Step 3: Create `/api/send-sms` route in Next.js
+- [ ] Step 4: Create `/api/cron/check-reminders` route
+- [ ] Step 5: Implement reminder logic (which bills need SMS today?)
+- [ ] Step 6: Configure Vercel Cron Job to run daily
+- [ ] Step 7: Add webhook endpoint for delivery status
+- [ ] Step 8: Create SMS history/log in user settings
+- [ ] Step 9: Add SMS opt-out functionality
+- [ ] Step 10: Test with real phone numbers
+
+**Status:** Not Started  
+**Last Updated:** 2025-11-20
+
+---
+
+### Feature 8: Bill Attachments & Receipt Storage
+
+**Purpose:**  
+Allow users to attach bill PDFs or images (receipts) to bill entries for record keeping.
+
+**User Story / Use Case:**  
+As a user, I want to attach a photo of my bill or receipt to each entry, so that I have proof of payment and can reference details later.
+
+**Dependencies / Prerequisites:**  
+- Cloud storage solution (Vercel Blob, Cloudinary, or AWS S3)
+- File upload component
+- Image optimization library
+
+**Technical Breakdown:**  
+- Add file upload field to BillForm
+- Store file URLs in Bill data structure
+- Implement image preview and download
+- Set file size limits (5MB per file)
+- Support PDF, JPG, PNG formats
+
+**Implementation Steps:**  
+- [ ] Step 1: Choose storage provider (Vercel Blob recommended)
+- [ ] Step 2: Add file upload field to BillForm
+- [ ] Step 3: Create upload API route
+- [ ] Step 4: Store file URL in bill object
+- [ ] Step 5: Add image preview in BillCard
+- [ ] Step 6: Implement file deletion when bill deleted
+- [ ] Step 7: Add file size validation
+- [ ] Step 8: Optimize images before upload
+
+**Status:** Not Started  
+**Last Updated:** 2025-11-20
+
+---
+
+### Feature 9: Multi-Device Sync with Cloud Storage
+
+**Purpose:**  
+Enable users to access their bill data across multiple devices by storing data in cloud database instead of localStorage.
+
+**User Story / Use Case:**  
+As a user who switches between my phone and computer, I want my bills to sync automatically so that I can access my data from any device.
+
+**Dependencies / Prerequisites:**  
+- User authentication system (Clerk, Auth0, or NextAuth)
+- Cloud database (Supabase, PostgreSQL, or MongoDB)
+- Migration tool from localStorage to cloud
+
+**Technical Breakdown:**  
+- Implement user authentication
+- Set up database schema for users and bills
+- Create API routes for CRUD operations
+- Migrate from localStorage to database storage
+- Add real-time sync (optimistic updates)
+
+**Implementation Steps:**  
+- [ ] Step 1: Choose auth provider (Clerk recommended)
+- [ ] Step 2: Set up Supabase project and database schema
+- [ ] Step 3: Implement authentication flows
+- [ ] Step 4: Create migration tool from localStorage
+- [ ] Step 5: Update all CRUD operations to use database
+- [ ] Step 6: Add offline-first sync strategy
+- [ ] Step 7: Test multi-device scenarios
+
+**Status:** Not Started  
+**Last Updated:** 2025-11-20
+
+---
+
+### Feature 10: Dark Mode Theme
+
+**Purpose:**  
+Provide a dark color scheme option for users who prefer low-light interfaces.
+
+**User Story / Use Case:**  
+As a user who checks bills at night, I want a dark mode option to reduce eye strain and save battery on mobile devices.
+
+**Dependencies / Prerequisites:**  
+- Tailwind CSS dark mode configured
+- Theme toggle component
+- Theme preference stored in localStorage
+
+**Technical Breakdown:**  
+- Configure Tailwind for class-based dark mode
+- Create theme toggle component
+- Add dark: variants to all components
+- Store theme preference in localStorage
+- Respect system preference as default
+
+**Implementation Steps:**  
+- [ ] Step 1: Configure Tailwind dark mode in config
+- [ ] Step 2: Create ThemeToggle component
+- [ ] Step 3: Add dark: variants to all components
+- [ ] Step 4: Test color contrast in dark mode
+- [ ] Step 5: Add theme preference to user settings
+
+**Status:** Not Started  
+**Last Updated:** 2025-11-20
+
+---
+
+### Feature 11: Data Export & Import
+
+**Purpose:**  
+Allow users to export their bill data as CSV/JSON and import data from external sources.
+
+**User Story / Use Case:**  
+As a user, I want to download my bill history as a CSV file for backup or analysis in Excel/Google Sheets.
+
+**Dependencies / Prerequisites:**  
+- File download utilities
+- CSV parsing library (Papa Parse)
+- Data validation for imports
+
+**Technical Breakdown:**  
+- Create export function generating CSV with all bill fields
+- Add import parser with validation
+- Handle data conflicts (duplicate bills)
+- Support JSON format for full data fidelity
+
+**Implementation Steps:**  
+- [ ] Step 1: Install Papa Parse library
+- [ ] Step 2: Create export utility function
+- [ ] Step 3: Add "Export Data" button in settings
+- [ ] Step 4: Implement CSV download
+- [ ] Step 5: Create import file picker
+- [ ] Step 6: Parse and validate imported data
+- [ ] Step 7: Handle merge conflicts
+- [ ] Step 8: Add import preview before confirmation
+
+**Status:** Not Started  
+**Last Updated:** 2025-11-20
+
+---
+
+### Feature 12: Bill Payment History Archive
+
+**Purpose:**  
+Maintain a historical record of all paid bills for reference and analysis.
+
+**User Story / Use Case:**  
+As a user, I want to see a history of all my past payments organized by month and year, so that I can track my spending trends over time.
+
+**Dependencies / Prerequisites:**  
+- MVP Feature 1: Visual Bill Tracker
+- Archive data structure
+- Date range filtering
+
+**Technical Breakdown:**  
+- Add `paidAt` timestamp when bill marked as paid
+- Create archive view showing paid bills
+- Filter by date ranges (last 3 months, year, all time)
+- Calculate historical spending trends
+- Export historical data
+
+**Implementation Steps:**  
+- [ ] Step 1: Add paidAt field to Bill interface
+- [ ] Step 2: Update markAsPaid to record timestamp
+- [ ] Step 3: Create History page component
+- [ ] Step 4: Implement date range filters
+- [ ] Step 5: Display bills in chronological order
+- [ ] Step 6: Add monthly spending summary
+- [ ] Step 7: Create spending trend chart
+- [ ] Step 8: Add search/filter within history
+
+**Status:** Not Started  
+**Last Updated:** 2025-11-20
+
+---
+
+## 🔬 Experimental / Optional Features
+> _Experimental or stretch features for exploration or testing._
+
+<!--
+    Insert optional or experimental features here.
+-->
+
+### Feature 13: AI Bill Categorization
+
+**Purpose:**  
+Use AI to automatically suggest categories for bills based on name and amount patterns.
+
+**User Story / Use Case:**  
+As a user adding a new bill named "PG&E", I want the app to automatically suggest "Utilities" category so I don't have to select it manually.
+
+**Dependencies / Prerequisites:**  
+- OpenAI API or local ML model
+- Pattern matching library
+- Historical bill data for training
+
+**Technical Breakdown:**  
+- Create keyword mapping for common bill providers
+- Implement fuzzy matching algorithm
+- Add confidence score for suggestions
+- Allow user to accept/reject suggestions
+
+**Status:** Not Started  
+**Last Updated:** 2025-11-20
+
+---
+
+### Feature 14: Shared Household Bills
+
+**Purpose:**  
+Allow multiple users to collaborate on shared household bill tracking.
+
+**User Story / Use Case:**  
+As a user living with roommates, I want to share access to our household bills so we can all see what's been paid and what's outstanding.
+
+**Dependencies / Prerequisites:**  
+- User authentication system
+- Cloud database with multi-user support
+- Permission system (owner, viewer, editor)
+
+**Technical Breakdown:**  
+- Add bill sharing invitations
+- Implement permission levels
+- Track who paid which bills
+- Add activity log for transparency
+
+**Status:** Not Started  
+**Last Updated:** 2025-11-20
+
+---
+
+### Feature 15: Bill Negotiation Tips
+
+**Purpose:**  
+Provide AI-generated suggestions for negotiating lower bills based on industry standards.
+
+**User Story / Use Case:**  
+As a user with high utility bills, I want to see tips on how to negotiate or reduce my bills based on market rates.
+
+**Dependencies / Prerequisites:**  
+- Market data API or database
+- AI content generation
+- User location data
+
+**Technical Breakdown:**  
+- Compare user's bills to average rates
+- Generate personalized negotiation scripts
+- Link to relevant resources
+- Track successful negotiations
+
+**Status:** Not Started  
+**Last Updated:** 2025-11-20
+
+---
+
+## 🌐 Deployment & Integration Tasks
+> _Steps for hosting, MCP setup, and production pipeline configuration._
+
+<!--
+    Insert deployment or infrastructure-related feature entries here.
+-->
+
+### Task 1: Next.js Project Initialization
+
+**Purpose:**  
+Set up the foundational Next.js project structure with TypeScript, Tailwind CSS, and essential configuration.
+
+**Implementation Steps:**  
+- [ ] Step 1: Run `npx create-next-app@latest billtrack --typescript --tailwind --app --eslint`
+- [ ] Step 2: Initialize git repository and create `.gitignore`
+- [ ] Step 3: Configure TypeScript strict mode in `tsconfig.json`
+- [ ] Step 4: Set up Tailwind config with custom colors and theme
+- [ ] Step 5: Create folder structure (`components/`, `lib/`, `types/`, `hooks/`)
+- [ ] Step 6: Install core dependencies (date-fns, zod, react-hook-form)
+- [ ] Step 7: Configure ESLint and Prettier rules
+- [ ] Step 8: Create README with project overview and setup instructions
+- [ ] Step 9: Test development server runs without errors
+- [ ] Step 10: Commit initial project structure to git
+
+**Status:** Not Started  
+**Last Updated:** 2025-11-20
+
+---
+
+### Task 2: shadcn/ui Component Library Setup
+
+**Purpose:**  
+Install and configure shadcn/ui component library for accessible, customizable UI components.
+
+**Implementation Steps:**  
+- [ ] Step 1: Run `npx shadcn-ui@latest init`
+- [ ] Step 2: Configure theme (colors, radius, font)
+- [ ] Step 3: Install core components (Button, Card, Input, Form, Select, Badge)
+- [ ] Step 4: Install dialog components (Dialog, Alert Dialog)
+- [ ] Step 5: Install utility components (Toast, Tooltip, Separator)
+- [ ] Step 6: Test component imports and styling
+- [ ] Step 7: Create component showcase page for testing
+- [ ] Step 8: Customize component styles to match brand
+- [ ] Step 9: Install Lucide React for icons
+- [ ] Step 10: Document component usage in README
+
+**Status:** Not Started  
+**Last Updated:** 2025-11-20
+
+---
+
+### Task 3: Vercel Deployment Configuration
+
+**Purpose:**  
+Deploy BillTrack to Vercel with automatic deployments from GitHub.
+
+**Implementation Steps:**  
+- [ ] Step 1: Create Vercel account and connect GitHub repository
+- [ ] Step 2: Configure build settings (Next.js framework preset)
+- [ ] Step 3: Set up environment variables (if any)
+- [ ] Step 4: Deploy initial version to production
+- [ ] Step 5: Configure custom domain (optional)
+- [ ] Step 6: Enable preview deployments for pull requests
+- [ ] Step 7: Set up Vercel Analytics
+- [ ] Step 8: Configure performance monitoring
+- [ ] Step 9: Test production build locally before deploy
+- [ ] Step 10: Document deployment process in README
+
+**Status:** Not Started  
+**Last Updated:** 2025-11-20
+
+---
+
+### Task 4: Environment Variables & Configuration Management
+
+**Purpose:**  
+Set up secure environment variable management for API keys and configuration.
+
+**Implementation Steps:**  
+- [ ] Step 1: Create `.env.local` file for local development
+- [ ] Step 2: Create `.env.example` template for team members
+- [ ] Step 3: Add `.env.local` to `.gitignore`
+- [ ] Step 4: Configure environment variables in Vercel dashboard
+- [ ] Step 5: Set up different configs for development/production
+- [ ] Step 6: Create config utility for accessing env vars
+- [ ] Step 7: Document required environment variables
+- [ ] Step 8: Test env var loading in both environments
+
+**Status:** Not Started  
+**Last Updated:** 2025-11-20
+
+---
+
+### Task 5: Continuous Integration & Testing Setup
+
+**Purpose:**  
+Implement automated testing and CI/CD pipeline for code quality assurance.
+
+**Implementation Steps:**  
+- [ ] Step 1: Set up GitHub Actions workflow
+- [ ] Step 2: Configure TypeScript type checking in CI
+- [ ] Step 3: Add ESLint checks to CI pipeline
+- [ ] Step 4: Configure build verification
+- [ ] Step 5: Add test script to package.json
+- [ ] Step 6: Set up Jest and React Testing Library (optional)
+- [ ] Step 7: Configure Playwright for E2E tests (optional)
+- [ ] Step 8: Add code coverage reporting
+- [ ] Step 9: Set up branch protection rules
+- [ ] Step 10: Document testing strategy
+
+**Status:** Not Started  
+**Last Updated:** 2025-11-20
+
+---
+
+### Task 6: Twilio API Integration Setup (Post-MVP)
+
+**Purpose:**  
+Configure Twilio account and API integration for real SMS functionality.
+
+**Implementation Steps:**  
+- [ ] Step 1: Create Twilio account and verify identity
+- [ ] Step 2: Purchase Twilio phone number
+- [ ] Step 3: Obtain API credentials (Account SID, Auth Token)
+- [ ] Step 4: Install Twilio Node.js SDK
+- [ ] Step 5: Create Next.js API route for SMS sending
+- [ ] Step 6: Test SMS sending with test number
+- [ ] Step 7: Set up webhook endpoint for delivery status
+- [ ] Step 8: Configure Vercel Cron Job for daily reminder checks
+- [ ] Step 9: Add error handling and retry logic
+- [ ] Step 10: Monitor SMS delivery rates and costs
+
+**Status:** Not Started  
+**Last Updated:** 2025-11-20
+
+---
+
+### Task 7: Performance Optimization
+
+**Purpose:**  
+Optimize application performance for fast load times and smooth interactions.
+
+**Implementation Steps:**  
+- [ ] Step 1: Run Lighthouse audit and document baseline scores
+- [ ] Step 2: Optimize images (use Next.js Image component)
+- [ ] Step 3: Implement code splitting and lazy loading
+- [ ] Step 4: Add loading states for async operations
+- [ ] Step 5: Optimize bundle size (analyze with @next/bundle-analyzer)
+- [ ] Step 6: Implement service worker for offline support (optional)
+- [ ] Step 7: Add performance monitoring with Web Vitals
+- [ ] Step 8: Optimize font loading
+- [ ] Step 9: Test performance on slow networks
+- [ ] Step 10: Document performance targets
+
+**Status:** Not Started  
+**Last Updated:** 2025-11-20
+
+---
+
+### Task 8: Security & Privacy Implementation
+
+**Purpose:**  
+Ensure user data security and privacy compliance.
+
+**Implementation Steps:**  
+- [ ] Step 1: Implement Content Security Policy headers
+- [ ] Step 2: Add privacy policy page
+- [ ] Step 3: Implement data encryption for sensitive fields (optional)
+- [ ] Step 4: Add CORS configuration for API routes
+- [ ] Step 5: Implement rate limiting for API endpoints
+- [ ] Step 6: Add security headers in next.config.js
+- [ ] Step 7: Test for XSS vulnerabilities
+- [ ] Step 8: Add GDPR-compliant data deletion
+- [ ] Step 9: Implement secure session management
+- [ ] Step 10: Run security audit with npm audit
+
+**Status:** Not Started  
+**Last Updated:** 2025-11-20
+
+---
+
+## ?? Development Notes
+> _Chronological updates, milestones, or reflection logs (AI or developer-written)._
+
+<!--
+    Use this section to summarize development sessions, bug fixes, or major updates.
+    Example: "2025-10-10 � Completed MVP login flow; integrated Supabase + Clerk."
+-->

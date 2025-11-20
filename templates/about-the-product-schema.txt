@@ -1,0 +1,385 @@
+# About the Product � AI Usage Guide
+
+This document defines the product vision, audience, purpose, and evolving direction of the application.  
+It provides **contextual memory** for the AI to ensure all code and features align with the product�s goals and identity.
+
+---
+
+## ?? AI Interaction Rules
+
+1. **Always review this document before implementing, refactoring, or suggesting new features.**  
+   Use this file to align development choices with the product�s intent, tone, and audience.
+
+2. **When updating or refining product details:**
+   - Edit only the relevant sections (Purpose, Target Audience, etc.).  
+   - Maintain the existing Markdown heading structure.  
+   - Avoid removing historical context unless it�s outdated or replaced with updated data.  
+   - When a major change occurs (like a new direction or rebrand), summarize it in the �Product Evolution Log.�
+
+3. **When adding new information:**
+   - Place it under the correct section heading.  
+   - Use clear, concise, human-readable language.  
+   - Maintain professional tone and formatting consistency.
+
+4. **Do not change section titles or structure.**
+   - Keep this format intact so the AI can reliably read and update fields.
+
+5. **Use dates for all updates.**
+   - Include timestamps in �Product Evolution Log� whenever meaningful updates occur.
+
+---
+
+## ?? Product Information Schema
+
+Use the following structure to describe the product.  
+Each section contains reserved comment blocks (`<!-- -->`) that signal where to write or edit content.
+
+---
+
+## 📦 Product Name
+<!--
+    Insert the official name of the product here.
+-->
+
+**BillTrack** – Your Interactive Bill & Budget Companion
+
+
+
+---
+
+## 🎯 Purpose / Mission
+<!--
+    Describe what the product is designed to accomplish and the core problem it solves.
+-->
+
+BillTrack simplifies financial literacy by helping users understand, track, and manage their bills effectively. The core problem we solve is **bill confusion and payment anxiety** – many people struggle to understand how bills work, remember due dates, and visualize their financial obligations. BillTrack provides an intuitive, visual approach to bill management that reduces stress, prevents missed payments, and builds financial awareness.
+
+
+
+---
+
+## 👥 Target Audience
+<!--
+    Describe the intended users or market segments this product serves.
+-->
+
+**Primary Users:**
+- Young adults (18-30) managing bills independently for the first time
+- Anyone struggling with financial organization and bill tracking
+- People with multiple recurring payments who need visual clarity
+- Users seeking to build better financial habits and literacy
+
+**Secondary Users:**
+- Household managers coordinating family bills
+- Budget-conscious individuals monitoring spending patterns
+- People recovering from missed payments or late fees
+
+**User Characteristics:**
+- Comfortable with web/mobile technology
+- Desire simple, non-intimidating financial tools
+- Value visual organization over spreadsheets
+- Need reminder systems to stay on track
+
+
+
+---
+
+## 💎 Core Value Proposition
+<!--
+    Summarize what makes the product valuable or unique compared to alternatives.
+-->
+
+**"Never miss a payment. Always know what you owe. Build financial confidence."**
+
+**What makes BillTrack different:**
+- **Visual-first design** – Status colors and categories make bills instantly understandable
+- **Simplicity over complexity** – No overwhelming features or financial jargon
+- **Proactive reminders** – SMS notifications ensure bills never slip through the cracks
+- **Budget awareness** – Clear spending summaries help users understand their obligations
+- **Zero learning curve** – Intuitive interface requires no financial expertise
+- **Privacy-focused** – Local storage means your financial data stays on your device
+
+**Compared to alternatives:**
+- Simpler than Mint or YNAB (which can overwhelm beginners)
+- More focused than generic todo apps (bill-specific features)
+- More visual than spreadsheets (requires no formulas or setup)
+- More proactive than calendar reminders (smart status tracking)
+
+
+
+---
+
+## 🚀 MVP Objective
+<!--
+    Define the minimal feature set required for a viable launch.
+    This should correspond to the MVP features in implementation-plan.md.
+-->
+
+**MVP Goal:** Enable users to track at least 3+ bills with visual status indicators, understand their monthly spending, and set up SMS reminder preferences – all within a clean, responsive web interface.
+
+**Core MVP Features:**
+1. **Visual Bill Tracker** – Add, view, edit, and delete bills with clear status indicators (Paid, Due Soon, Overdue, Upcoming)
+2. **Budget Summary Dashboard** – Display total monthly bills, paid amounts, remaining balance, and spending breakdown
+3. **Phone Number Collection** – Save phone number for future SMS reminder integration
+4. **Bill Status System** – Auto-calculate bill status based on due dates and payment state
+5. **Category Organization** – Organize bills by type (Utilities, Rent, Subscriptions, Insurance, etc.)
+
+**MVP Success Criteria:**
+- User can add and manage 3+ bills in under 2 minutes
+- Status colors immediately communicate payment urgency
+- Budget summary provides at-a-glance financial awareness
+- Responsive design works seamlessly on mobile and desktop
+- Data persists across browser sessions (localStorage)
+- Phone number validated and stored for future reminder system
+
+**MVP Limitations (Deferred to Post-MVP):**
+- Real SMS sending (simulated in MVP with browser notifications)
+- Recurring bill automation
+- Multi-device sync
+- Bill attachments/receipts
+- Data export/import
+
+
+
+---
+
+## 🔮 Long-Term Vision
+<!--
+    Describe future expansion goals, potential features, integrations, or business directions.
+-->
+
+**Phase 2 (Post-MVP) – Enhanced Tracking:**
+- Real SMS reminder system via Twilio integration
+- Recurring bill automation (weekly/monthly/yearly)
+- Bill attachments and receipt storage
+- Payment method tracking
+- Bill history and payment archives
+- Dark mode and theme customization
+- CSV export for external analysis
+
+**Phase 3 – Connected Experience:**
+- User authentication and cloud sync
+- Multi-device data synchronization
+- Shared household bill management
+- Email reminders as alternative to SMS
+- Calendar integration (Google Calendar, Outlook)
+- Mobile native app (iOS/Android)
+
+**Phase 4 – Financial Intelligence:**
+- Bank account integration via Plaid API
+- Automatic bill detection from transactions
+- AI-powered bill categorization
+- Spending trend analysis and insights
+- Bill negotiation recommendations
+- Credit score impact tracking
+- Bill pay integration (direct payment)
+
+**Long-Term Business Model:**
+- Freemium model: Free for basic tracking, premium for SMS/sync/AI features
+- B2B partnerships with financial literacy programs
+- Educational content integration (financial tips, guides)
+- Potential white-label solution for banks/credit unions
+
+
+
+---
+
+## 🎨 Design & Experience Principles
+<!--
+    Define key design guidelines and user experience philosophies.
+    Examples: simplicity, clarity, accessibility, modern UI, responsive layout, etc.
+-->
+
+**Core Principles:**
+
+1. **Clarity Over Complexity**
+   - Use plain language, no financial jargon
+   - Visual indicators communicate status instantly
+   - Progressive disclosure – show details only when needed
+
+2. **Trust & Transparency**
+   - Professional, calm color palette (blues, greens, subtle alerts)
+   - Clear data privacy messaging (local storage, no tracking)
+   - Honest about limitations (e.g., "SMS coming soon")
+
+3. **Mobile-First Responsiveness**
+   - Optimized for smartphone access (primary use case)
+   - Touch-friendly interactions (large buttons, swipe gestures)
+   - Works seamlessly on desktop, tablet, mobile
+
+4. **Immediate Feedback**
+   - Instant visual confirmation for all actions
+   - Toast notifications for saves, edits, deletions
+   - Real-time status updates as dates change
+
+5. **Accessibility Foundation**
+   - Keyboard navigation support
+   - Semantic HTML structure
+   - Color contrast meets WCAG standards
+   - Screen reader compatible (ARIA labels)
+
+6. **Speed & Performance**
+   - Fast initial load (<2 seconds)
+   - Instant interactions (no loading spinners for local data)
+   - Smooth animations (but minimal, not distracting)
+
+**Visual Design Guidelines:**
+- **Colors:** Status-driven (green=paid, yellow=due soon, red=overdue, gray=upcoming)
+- **Typography:** Clear, readable sans-serif (system fonts for performance)
+- **Layout:** Card-based design for bills, dashboard widgets for summaries
+- **Icons:** Simple, recognizable category icons
+- **Spacing:** Generous whitespace, avoid cluttered interfaces
+
+**Interaction Patterns:**
+- Forms: Inline validation, helpful error messages
+- Actions: Confirm destructive actions (delete bill)
+- Navigation: Minimal clicks to reach any feature
+- Onboarding: Optional guided tour for first-time users
+
+
+
+---
+
+## 🛠️ Technical Overview
+<!--
+    List core technologies, frameworks, and platforms used (frontend, backend, database, hosting, etc.).
+    Example: "Frontend: React + Vite | Backend: Flask | Database: Supabase | Deployment: Vercel MCP"
+-->
+
+**Technology Stack:**
+
+**Frontend Framework:**
+- Next.js 14+ (App Router) – React-based framework with built-in routing, API routes, and SSR capabilities
+- TypeScript – Type-safe development for data models and component props
+- React 18+ – UI component library with hooks and modern patterns
+
+**Styling & UI:**
+- Tailwind CSS – Utility-first CSS framework for rapid styling
+- shadcn/ui – Accessible, customizable component library built on Radix UI
+- Radix UI Primitives – Unstyled, accessible component foundations
+
+**Data Management:**
+- React Context API – Global state management for bills and user data
+- localStorage – Client-side data persistence (no backend required for MVP)
+- Zod – TypeScript-first schema validation for forms and data
+
+**Forms & Validation:**
+- React Hook Form – Performant form handling with minimal re-renders
+- Zod Resolver – Integration layer between React Hook Form and Zod schemas
+
+**Date & Time:**
+- date-fns – Modern, tree-shakeable date utility library for due date calculations and formatting
+
+**Development Tools:**
+- ESLint – Code quality and consistency
+- Prettier – Code formatting
+- TypeScript Compiler – Type checking
+
+**Deployment & Hosting:**
+- Vercel – Zero-config Next.js hosting with automatic deployments
+- Git/GitHub – Version control and CI/CD pipeline
+
+**Future Integrations (Post-MVP):**
+- Twilio API – SMS reminder delivery
+- Next.js API Routes – Backend for SMS webhooks and scheduling
+- Vercel Cron Jobs – Scheduled reminder checks
+- PostgreSQL/Supabase – Cloud database for multi-device sync
+- Clerk/Auth0 – User authentication
+- Plaid API – Bank account integration
+
+**Why These Technologies?**
+- **Next.js:** Modern React framework with excellent DX, built-in optimizations, easy deployment
+- **TypeScript:** Prevents bugs with type safety, especially for financial data
+- **Tailwind + shadcn/ui:** Rapid UI development with accessible, customizable components
+- **localStorage:** Zero-config data persistence, works offline, no backend needed for MVP
+- **date-fns:** Lightweight, tree-shakeable alternative to Moment.js
+- **Vercel:** Best-in-class Next.js hosting with free tier for MVP
+
+
+
+---
+
+## 📂 Product Structure Overview
+<!--
+    Optionally, summarize major app sections or components at a high level (e.g., Dashboard, Profile, Reports).
+    This helps the AI understand the architecture contextually.
+-->
+
+**Application Pages:**
+
+1. **Landing Page** (`/`)
+   - Brief product introduction
+   - Phone number collection form
+   - CTA to start tracking bills
+   - Links to About/How It Works
+
+2. **Dashboard** (`/dashboard`)
+   - Main bill list with status indicators
+   - Budget summary widget (totals, paid/unpaid breakdown)
+   - Quick add bill button
+   - Filter/sort controls (by status, category, due date)
+
+3. **Add Bill Page** (`/dashboard/add-bill`)
+   - Bill entry form (name, amount, due date, category)
+   - Reminder toggle
+   - Form validation with helpful error messages
+   - Preview of how bill will appear
+
+4. **Settings Page** (`/dashboard/settings`)
+   - Edit phone number
+   - Toggle global notifications
+   - Set reminder preferences (days before due)
+   - Theme selection (future: dark mode)
+   - Data management (export, clear all)
+
+**Key Components:**
+
+- **BillCard** – Individual bill display with status badge, amount, due date, actions (edit, delete, mark paid)
+- **BillList** – Grid/list container for all bills with filtering/sorting
+- **BudgetSummary** – Widget showing total spending, paid vs unpaid, progress bar
+- **CategoryBreakdown** – Visual chart of spending by category
+- **StatusBadge** – Color-coded indicator (Paid/Due Soon/Overdue/Upcoming)
+- **PhoneInput** – Formatted phone number input with validation
+- **ReminderToggle** – Enable/disable SMS reminders per bill
+- **SMSPreview** – Shows simulated SMS message content (MVP)
+
+**Data Architecture:**
+
+- **Bill Model** – id, name, amount, dueDate, category, isPaid, reminderEnabled, createdAt, paidAt
+- **User Model** – phone, notificationsEnabled, createdAt
+- **Settings Model** – theme, currency, reminderDaysBefore, defaultCategory
+
+**Navigation Structure:**
+```
+/ (Landing)
+└── /dashboard (Main App)
+    ├── /dashboard/add-bill
+    ├── /dashboard/edit/[billId]
+    └── /dashboard/settings
+```
+
+
+
+---
+
+## 📜 Product Evolution Log
+> _Chronological updates describing how the product concept, goals, or positioning have changed over time._
+
+<!--
+    Example:
+    - 2025-10-08 – Initial concept defined.
+    - 2025-10-20 – Added analytics and trend visualization to MVP scope.
+-->
+
+- **2025-11-20** – Initial product definition completed. Core concept established: visual bill tracker with SMS reminders focusing on financial literacy for young adults. MVP scope defined with 5 core features. Technology stack selected (Next.js 14, TypeScript, Tailwind, shadcn/ui, localStorage). Decision made to simulate SMS in MVP and defer real Twilio integration to Post-MVP Phase 2.
+
+
+
+---
+
+## ?? File Integrity Notes
+- Preserve Markdown headings and section order.  
+- Keep whitespace between sections.  
+- Avoid embedding raw code here � this file is conceptual, not technical.  
+- AI should write clear, concise, descriptive English.  
+- Always timestamp meaningful updates.
